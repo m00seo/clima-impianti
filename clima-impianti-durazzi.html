@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clima Impianti di Ugo Durazzi | Climatizzazione Chiaravalle</title>
+  <meta name="description" content="Specialisti in climatizzazione, pompe di calore e riscaldamento a Chiaravalle. Installazione rapida, certificata e chiavi in mano. Richiedi sopralluogo gratuito!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&family=Lexend+Deca:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { DEFAULT: '#1E3A8A', light: '#2D4EAA', dark: '#152B6E' },
+            ice: { DEFAULT: '#E0F2FE', dark: '#BAE6FD', deeper: '#7DD3FC' },
+            energy: { DEFAULT: '#FB923C', dark: '#EA7C28', light: '#FED7AA' },
+          },
+          fontFamily: {
+            lexend: ['Lexend', 'sans-serif'],
+            'lexend-deca': ['Lexend Deca', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: 'Lexend', sans-serif; }
+    html { scroll-behavior: smooth; }
+
+    /* Scroll Reveal */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* Hero gradient */
+    .hero-bg {
+      background: linear-gradient(135deg, #0c1f5e 0%, #1E3A8A 40%, #1e5fa8 70%, #1a7fc1 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.15;
+    }
+
+    /* Announcement bar */
+    .announcement-bar {
+      background: linear-gradient(90deg, #0f2460 0%, #1E3A8A 50%, #0f2460 100%);
+    }
+
+    /* Card hover */
+    .service-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(30,58,138,0.15); }
+
+    /* CTA button pulse */
+    .btn-cta {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-cta::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.15);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .btn-cta:hover::after { transform: scaleX(1); }
+    .btn-cta:hover { transform: scale(1.03); box-shadow: 0 8px 30px rgba(251,146,60,0.5); }
+
+    /* Step connector */
+    .step-connector { display: block; width: 2px; height: 40px; background: linear-gradient(180deg, #1E3A8A, #E0F2FE); margin: 0 auto; }
+
+    /* FAQ accordion */
+    .faq-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+    .faq-item.open .faq-content { max-height: 500px; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); color: #FB923C; }
+    .faq-icon { transition: transform 0.3s ease, color 0.3s ease; }
+
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, #FB923C, #f97316);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Sticky nav */
+    .sticky-nav { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+
+    /* Section divider wave */
+    .wave-top { position: absolute; top: -1px; left: 0; right: 0; }
+    .wave-bottom { position: absolute; bottom: -1px; left: 0; right: 0; }
+
+    /* Stats counter */
+    .stat-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); backdrop-filter: blur(10px); }
+
+    /* Testimonial card */
+    .testimonial-card { border-left: 4px solid #FB923C; }
+
+    /* Trust badge */
+    .trust-badge { border: 2px solid #E0F2FE; transition: border-color 0.3s ease, background 0.3s ease; }
+    .trust-badge:hover { border-color: #FB923C; background: #FFF7ED; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .float-anim { animation: float 4s ease-in-out infinite; }
+
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+
+  <!-- ===================== STICKY ANNOUNCEMENT BAR ===================== -->
+  <div class="announcement-bar text-white text-sm py-2.5 px-4 text-center relative z-50 sticky top-0">
+    <p class="font-medium tracking-wide">
+      ❄️ <span class="font-bold">CAMPAGNA ESTATE 2026:</span>
+      Prenota ora l'installazione e garantisciti il fresco prima del picco di calore.
+      <span class="text-energy font-bold">Sconto immediato per i residenti in provincia di Ancona!</span>
+      <a href="#contatto" class="ml-3 bg-energy text-white px-3 py-0.5 rounded-full text-xs font-bold hover:bg-energy-dark transition-colors">→ Prenota</a>
+    </p>
+  </div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="sticky-nav bg-white/90 border-b border-navy/10 shadow-sm py-3 px-6 flex items-center justify-between z-40 sticky top-[44px]">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 bg-navy rounded-xl flex items-center justify-center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z" fill="#E0F2FE"/>
+          <circle cx="12" cy="12" r="4" fill="#7DD3FC" opacity="0.6"/>
+          <path d="M12 8v8M8 12h8" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <p class="font-bold text-navy text-sm leading-tight">Clima Impianti</p>
+        <p class="text-xs text-gray-500 leading-tight">di Ugo Durazzi</p>
+      </div>
+    </div>
+    <div class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-600">
+      <a href="#servizi" class="hover:text-navy transition-colors">Servizi</a>
+      <a href="#metodo" class="hover:text-navy transition-colors">Il Metodo</a>
+      <a href="#faq" class="hover:text-navy transition-colors">FAQ</a>
+      <a href="#testimonianze" class="hover:text-navy transition-colors">Recensioni</a>
+      <a href="#contatto" class="btn-cta bg-energy text-white px-5 py-2 rounded-full font-semibold text-sm">📞 Contattaci</a>
+    </div>
+    <a href="#contatto" class="md:hidden btn-cta bg-energy text-white px-4 py-2 rounded-full font-bold text-xs">Contattaci</a>
+  </nav>
+
+  <!-- ===================== HERO SECTION ===================== -->
+  <section class="hero-bg min-h-screen flex items-center relative py-20 px-6">
+    <!-- Orbs -->
+    <div class="hero-orb w-96 h-96 bg-ice-deeper top-10 right-10"></div>
+    <div class="hero-orb w-64 h-64 bg-energy bottom-20 left-10"></div>
+    <div class="hero-orb w-48 h-48 bg-ice-dark top-1/2 left-1/3"></div>
+
+    <div class="max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-12 items-center relative z-10">
+      <!-- Left Content -->
+      <div>
+        <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-2 mb-6">
+          <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+          <span class="text-ice text-sm font-medium">Chiaravalle (AN) · Provincia di Ancona</span>
+        </div>
+
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight mb-6">
+          Clima Impianti<br/>
+          <span class="gradient-text">di Ugo Durazzi:</span><br/>
+          <span class="text-3xl md:text-4xl font-bold text-ice">Il Tuo Clima Ideale,<br/>Senza Compromessi.</span>
+        </h1>
+
+        <p class="text-ice/90 text-lg leading-relaxed mb-8 font-light">
+          Specialisti in <strong class="text-white font-semibold">Climatizzazione, Pompe di Calore e Riscaldamento</strong> a Chiaravalle. Installazione rapida, certificata e chiavi in mano con i migliori marchi sul mercato.
+        </p>
+
+        <!-- Fear destroyers -->
+        <div class="flex flex-wrap gap-3 mb-8">
+          <div class="bg-white/10 border border-white/20 rounded-lg px-3 py-2 flex items-center gap-2">
+            <span class="text-green-400">✓</span>
+            <span class="text-white text-sm font-medium">Zero polvere in casa</span>
+          </div>
+          <div class="bg-white/10 border border-white/20 rounded-lg px-3 py-2 flex items-center gap-2">
+            <span class="text-green-400">✓</span>
+            <span class="text-white text-sm font-medium">Bolletta fino al -50%</span>
+          </div>
+          <div class="bg-white/10 border border-white/20 rounded-lg px-3 py-2 flex items-center gap-2">
+            <span class="text-green-400">✓</span>
+            <span class="text-white text-sm font-medium">Prezzi trasparenti</span>
+          </div>
+          <div class="bg-white/10 border border-white/20 rounded-lg px-3 py-2 flex items-center gap-2">
+            <span class="text-green-400">✓</span>
+            <span class="text-white text-sm font-medium">Assistenza h24</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#contatto" class="btn-cta bg-energy text-white font-black text-lg px-8 py-4 rounded-2xl text-center shadow-2xl">
+            🏠 RICHIEDI SOPRALLUOGO GRATUITO
+          </a>
+          <a href="tel:+390731000000" class="border-2 border-white/40 text-white font-semibold px-6 py-4 rounded-2xl text-center hover:bg-white/10 transition-colors">
+            📞 Chiama ora
+          </a>
+        </div>
+
+        <p class="text-ice/60 text-sm mt-4">* Il sopralluogo è completamente gratuito e senza impegno. Preventivo in giornata.</p>
+      </div>
+
+      <!-- Right: Stats -->
+      <div class="grid grid-cols-2 gap-4">
+        <div class="stat-card rounded-2xl p-6 float-anim" style="animation-delay:0s">
+          <div class="text-4xl font-black text-white">+200</div>
+          <div class="text-ice text-sm mt-1">Impianti installati in provincia</div>
+        </div>
+        <div class="stat-card rounded-2xl p-6 float-anim" style="animation-delay:0.5s">
+          <div class="text-4xl font-black text-energy">15+</div>
+          <div class="text-ice text-sm mt-1">Anni di esperienza nel settore</div>
+        </div>
+        <div class="stat-card rounded-2xl p-6 float-anim" style="animation-delay:1s">
+          <div class="text-4xl font-black text-white">4.9★</div>
+          <div class="text-ice text-sm mt-1">Valutazione media clienti</div>
+        </div>
+        <div class="stat-card rounded-2xl p-6 float-anim" style="animation-delay:1.5s">
+          <div class="text-4xl font-black text-energy">24h</div>
+          <div class="text-ice text-sm mt-1">Assistenza post-installazione</div>
+        </div>
+
+        <!-- Brand logos placeholder -->
+        <div class="col-span-2 stat-card rounded-2xl p-5">
+          <p class="text-ice/60 text-xs text-center mb-3 uppercase tracking-widest">Marchi Autorizzati</p>
+          <div class="flex justify-around items-center">
+            <span class="text-white font-bold text-sm opacity-70">DAIKIN</span>
+            <span class="text-white font-bold text-sm opacity-70">MITSUBISHI</span>
+            <span class="text-white font-bold text-sm opacity-70">SAMSUNG</span>
+            <span class="text-white font-bold text-sm opacity-70">LG</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROPOSTA DI VALORE ===================== -->
+  <section class="bg-ice py-20 px-6 relative">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12 reveal">
+        <span class="text-energy text-sm font-bold uppercase tracking-widest">Perché sceglierci</span>
+        <h2 class="text-3xl md:text-4xl font-black text-navy mt-2">La nostra promessa in 3 punti</h2>
+        <p class="text-gray-500 mt-3 max-w-xl mx-auto">Sappiamo che scegliere chi entra in casa tua è una decisione importante. Ecco perché centinaia di famiglie in provincia di Ancona si affidano a noi ogni anno.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div class="bg-white rounded-3xl p-8 shadow-lg trust-badge reveal">
+          <div class="w-14 h-14 bg-navy/10 rounded-2xl flex items-center justify-center mb-5">
+            <svg class="w-7 h-7 text-navy" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-navy mb-3">Efficienza Energetica</h3>
+          <p class="text-gray-600 leading-relaxed">Riduci i consumi fino al <strong class="text-navy">50%</strong> con le nostre tecnologie <strong>Inverter di ultima generazione</strong>. Il tuo impianto si paga da solo in pochi anni. Lo calcoliamo insieme durante il sopralluogo gratuito.</p>
+          <div class="mt-4 bg-ice rounded-xl p-3 text-sm text-navy font-medium">
+            ⚡ Classe energetica A+++ disponibile
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white rounded-3xl p-8 shadow-lg trust-badge reveal" style="transition-delay:0.15s">
+          <div class="w-14 h-14 bg-energy/10 rounded-2xl flex items-center justify-center mb-5">
+            <svg class="w-7 h-7 text-energy" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-navy mb-3">Detrazioni 2026</h3>
+          <p class="text-gray-600 leading-relaxed"><strong class="text-navy">Gestiamo noi tutta la pratica</strong> burocratica per farti recuperare il massimo degli incentivi fiscali. Detrazioni, ecobonus, pratiche ENEA: non devi preoccuparti di nulla. Pensiamo a tutto noi.</p>
+          <div class="mt-4 bg-energy/10 rounded-xl p-3 text-sm text-energy-dark font-medium">
+            💰 Fino al 65% di detrazione fiscale
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white rounded-3xl p-8 shadow-lg trust-badge reveal" style="transition-delay:0.3s">
+          <div class="w-14 h-14 bg-green-50 rounded-2xl flex items-center justify-center mb-5">
+            <svg class="w-7 h-7 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-navy mb-3">Manutenzione Garantita</h3>
+          <p class="text-gray-600 leading-relaxed"><strong class="text-navy">Non ti lasciamo solo</strong> dopo l'installazione. I nostri clienti hanno accesso prioritario all'assistenza <strong>h24</strong>. Perché il tuo benessere non può aspettare — soprattutto nelle giornate più calde.</p>
+          <div class="mt-4 bg-green-50 rounded-xl p-3 text-sm text-green-700 font-medium">
+            🛡️ 2 anni di garanzia manodopera
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SERVIZI DETTAGLIATI ===================== -->
+  <section id="servizi" class="bg-white py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <span class="text-energy text-sm font-bold uppercase tracking-widest">I nostri servizi</span>
+        <h2 class="text-3xl md:text-4xl font-black text-navy mt-2">Tutto ciò che riguarda il tuo clima,<br/><span class="gradient-text">lo facciamo noi.</span></h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+
+        <!-- Climatizzazione -->
+        <div class="service-card bg-gradient-to-br from-navy to-navy-light rounded-3xl p-8 text-white reveal-left">
+          <div class="flex items-start gap-5">
+            <div class="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center flex-shrink-0 text-2xl">❄️</div>
+            <div>
+              <h3 class="text-xl font-bold mb-2">Climatizzazione Civile e Industriale</h3>
+              <p class="text-ice/80 text-sm leading-relaxed mb-4">Dalla singola stanza all'intero edificio commerciale. Progettiamo e installiamo sistemi di climatizzazione su misura per ogni esigenza. Silenziosissimi, efficienti e belli da vedere.</p>
+              <div class="grid grid-cols-3 gap-2">
+                <div class="bg-white/10 rounded-xl p-2 text-center text-xs font-semibold">Split<br/>Mono/Multi</div>
+                <div class="bg-white/10 rounded-xl p-2 text-center text-xs font-semibold">Sistemi<br/>Canalizzati</div>
+                <div class="bg-white/10 rounded-xl p-2 text-center text-xs font-semibold">VRV/VRF<br/>Industriali</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pompe di Calore -->
+        <div class="service-card bg-gradient-to-br from-ice to-ice-dark rounded-3xl p-8 reveal-right">
+          <div class="flex items-start gap-5">
+            <div class="w-14 h-14 bg-navy/10 rounded-2xl flex items-center justify-center flex-shrink-0 text-2xl">🌡️</div>
+            <div>
+              <h3 class="text-xl font-bold text-navy mb-2">Pompe di Calore</h3>
+              <p class="text-gray-600 text-sm leading-relaxed mb-4">Il futuro del riscaldamento è già qui. Le pompe di calore riscaldano casa e producono acqua calda sanitaria con <strong>un consumo 3-4 volte inferiore</strong> rispetto ai sistemi tradizionali. Ideale per il Superbonus.</p>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="bg-navy/10 rounded-xl p-2 text-center text-xs font-semibold text-navy">Riscaldamento</div>
+                <div class="bg-navy/10 rounded-xl p-2 text-center text-xs font-semibold text-navy">ACS Sanitaria</div>
+                <div class="bg-navy/10 rounded-xl p-2 text-center text-xs font-semibold text-navy">Aria-Aria</div>
+                <div class="bg-navy/10 rounded-xl p-2 text-center text-xs font-semibold text-navy">Aria-Acqua</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Manutenzione -->
+        <div class="service-card bg-gradient-to-br from-green-50 to-emerald-50 rounded-3xl p-8 reveal-left">
+          <div class="flex items-start gap-5">
+            <div class="w-14 h-14 bg-green-100 rounded-2xl flex items-center justify-center flex-shrink-0 text-2xl">🔧</div>
+            <div>
+              <h3 class="text-xl font-bold text-navy mb-2">Manutenzione e Sanificazione</h3>
+              <p class="text-gray-600 text-sm leading-relaxed mb-4">Un impianto sporco non raffredda bene e consuma di più. La nostra manutenzione certificata <strong>allunga la vita del tuo impianto</strong> e garantisce un'aria sana, senza batteri né muffe. Obbligatoria per legge ogni 2 anni.</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full">Pulizia filtri certificata</span>
+                <span class="bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full">Sanificazione ULV</span>
+                <span class="bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full">Libretto impianto</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ricarica Gas -->
+        <div class="service-card bg-gradient-to-br from-orange-50 to-amber-50 rounded-3xl p-8 reveal-right">
+          <div class="flex items-start gap-5">
+            <div class="w-14 h-14 bg-energy/10 rounded-2xl flex items-center justify-center flex-shrink-0 text-2xl">🔍</div>
+            <div>
+              <h3 class="text-xl font-bold text-navy mb-2">Ricarica Gas e Ricerca Perdite</h3>
+              <p class="text-gray-600 text-sm leading-relaxed mb-4">Il tuo climatizzatore non raffredda come un tempo? Probabilmente ha perso del gas refrigerante. Con strumentazione professionale <strong>individuiamo la perdita senza smontare tutto</strong> e ricarichiamo in poche ore.</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="bg-energy/10 text-energy-dark text-xs font-semibold px-3 py-1 rounded-full">Gas R32 / R410A / R290</span>
+                <span class="bg-energy/10 text-energy-dark text-xs font-semibold px-3 py-1 rounded-full">Certificati F-Gas</span>
+                <span class="bg-energy/10 text-energy-dark text-xs font-semibold px-3 py-1 rounded-full">Intervento in giornata</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== IL METODO DURAZZI ===================== -->
+  <section id="metodo" class="bg-navy py-20 px-6 relative">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <span class="text-energy text-sm font-bold uppercase tracking-widest">Il nostro processo</span>
+        <h2 class="text-3xl md:text-4xl font-black text-white mt-2">Il Metodo Durazzi</h2>
+        <p class="text-ice/70 mt-3">4 step collaudati per garantirti un risultato perfetto, senza sorprese e senza stress.</p>
+      </div>
+
+      <div class="relative">
+        <!-- Vertical line -->
+        <div class="absolute left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-ice-deeper via-energy to-ice-deeper transform -translate-x-1/2 hidden md:block"></div>
+
+        <div class="space-y-8">
+
+          <!-- Step 1 -->
+          <div class="md:grid md:grid-cols-2 md:gap-12 items-center reveal">
+            <div class="bg-white/10 border border-white/15 rounded-3xl p-7 md:text-right">
+              <div class="inline-flex items-center gap-2 bg-energy text-white rounded-full px-4 py-1.5 text-sm font-bold mb-4 md:flex-row-reverse">
+                <span>STEP 1</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2">Analisi Termica</h3>
+              <p class="text-ice/80 text-sm leading-relaxed">Calcoliamo con precisione la potenza necessaria per il tuo spazio. Niente impianti sovradimensionati (che sprecano energia) né sottodimensionati (che non rinfrescano mai abbastanza).</p>
+            </div>
+            <div class="hidden md:flex justify-center items-center">
+              <div class="w-16 h-16 bg-energy rounded-full flex items-center justify-center text-white text-2xl font-black shadow-lg shadow-energy/30 z-10">1</div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="md:grid md:grid-cols-2 md:gap-12 items-center reveal">
+            <div class="hidden md:flex justify-center items-center">
+              <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-navy text-2xl font-black shadow-lg z-10">2</div>
+            </div>
+            <div class="bg-white/10 border border-white/15 rounded-3xl p-7">
+              <div class="inline-flex items-center gap-2 bg-white text-navy rounded-full px-4 py-1.5 text-sm font-bold mb-4">
+                <span>STEP 2</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2">Progetto Personalizzato</h3>
+              <p class="text-ice/80 text-sm leading-relaxed">Elaboriamo una proposta su misura con preventivo dettagliato e trasparente. Nessun costo nascosto. Sai esattamente cosa paghi e cosa ottieni, prima di firmare qualsiasi cosa.</p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="md:grid md:grid-cols-2 md:gap-12 items-center reveal">
+            <div class="bg-white/10 border border-white/15 rounded-3xl p-7 md:text-right">
+              <div class="inline-flex items-center gap-2 bg-ice-deeper text-navy rounded-full px-4 py-1.5 text-sm font-bold mb-4">
+                <span>STEP 3</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2">Installazione Pulita</h3>
+              <p class="text-ice/80 text-sm leading-relaxed"><strong class="text-energy">Zero polvere in casa.</strong> I nostri tecnici lavorano con teli protettivi, aspiratori professionali e lasciano tutto come l'hanno trovato. O meglio. Perché il rispetto per la tua casa è non negoziabile.</p>
+            </div>
+            <div class="hidden md:flex justify-center items-center">
+              <div class="w-16 h-16 bg-ice-deeper rounded-full flex items-center justify-center text-navy text-2xl font-black shadow-lg z-10">3</div>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="md:grid md:grid-cols-2 md:gap-12 items-center reveal">
+            <div class="hidden md:flex justify-center items-center">
+              <div class="w-16 h-16 bg-green-400 rounded-full flex items-center justify-center text-white text-2xl font-black shadow-lg shadow-green-400/30 z-10">4</div>
+            </div>
+            <div class="bg-white/10 border border-white/15 rounded-3xl p-7">
+              <div class="inline-flex items-center gap-2 bg-green-400 text-white rounded-full px-4 py-1.5 text-sm font-bold mb-4">
+                <span>STEP 4</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2">Collaudo e Consegna Certificati</h3>
+              <p class="text-ice/80 text-sm leading-relaxed">Testiamo tutto in tua presenza. Ti consegniamo la documentazione completa: libretto impianto, certificati F-Gas, pratiche per le detrazioni. Tutto in ordine, tutto pronto.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="text-center mt-14 reveal">
+        <a href="#contatto" class="btn-cta bg-energy text-white font-black text-lg px-10 py-4 rounded-2xl inline-block shadow-2xl shadow-energy/30">
+          Inizia il tuo percorso → Sopralluogo Gratuito
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TESTIMONIALS ===================== -->
+  <section id="testimonianze" class="bg-ice py-20 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12 reveal">
+        <span class="text-energy text-sm font-bold uppercase tracking-widest">Cosa dicono di noi</span>
+        <h2 class="text-3xl md:text-4xl font-black text-navy mt-2">Centinaia di famiglie già felici</h2>
+        <div class="flex justify-center items-center gap-1 mt-3">
+          <span class="text-yellow-400 text-xl">★★★★★</span>
+          <span class="text-gray-500 text-sm ml-2">4.9/5 · oltre 80 recensioni verificate</span>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <div class="testimonial-card bg-white rounded-2xl p-6 shadow-md reveal">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-navy rounded-full flex items-center justify-center text-white font-bold">M</div>
+            <div>
+              <p class="font-bold text-navy text-sm">Marco T.</p>
+              <p class="text-xs text-gray-400">Chiaravalle · Proprietario di casa</p>
+            </div>
+            <span class="ml-auto text-yellow-400 text-sm">★★★★★</span>
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed">"Ero terrorizzato di avere operai in casa. Invece Ugo e il suo team sono stati impeccabili: teli ovunque, aspiratore sempre acceso. L'appartamento era più pulito di quando sono arrivati. Consigliatissimo."</p>
+        </div>
+
+        <div class="testimonial-card bg-white rounded-2xl p-6 shadow-md reveal" style="transition-delay:0.15s">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-energy rounded-full flex items-center justify-center text-white font-bold">L</div>
+            <div>
+              <p class="font-bold text-navy text-sm">Laura e Gianni B.</p>
+              <p class="text-xs text-gray-400">Ancona · Villa bifamiliare</p>
+            </div>
+            <span class="ml-auto text-yellow-400 text-sm">★★★★★</span>
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed">"Avevamo un vecchio impianto che ci costava una fortuna in bolletta. Con la pompa di calore installata da Clima Impianti abbiamo risparmiato il 40% già al primo inverno. E la pratica per le detrazioni l'hanno gestita loro!"</p>
+        </div>
+
+        <div class="testimonial-card bg-white rounded-2xl p-6 shadow-md reveal" style="transition-delay:0.3s">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white font-bold">S</div>
+            <div>
+              <p class="font-bold text-navy text-sm">Studio Legale Ferretti</p>
+              <p class="text-xs text-gray-400">Jesi · Uffici commerciali</p>
+            </div>
+            <span class="ml-auto text-yellow-400 text-sm">★★★★★</span>
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed">"Per il nostro studio avevamo bisogno di un sistema silenzioso e affidabile. Hanno progettato un impianto canalizzato su misura, installato nel weekend per non disturbare l'attività. Professionali al 100%."</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section id="faq" class="bg-white py-20 px-6">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-12 reveal">
+        <span class="text-energy text-sm font-bold uppercase tracking-widest">Hai dubbi?</span>
+        <h2 class="text-3xl md:text-4xl font-black text-navy mt-2">Domande Frequenti</h2>
+        <p class="text-gray-500 mt-3">Le risposte alle domande che i nostri clienti ci fanno più spesso.</p>
+      </div>
+
+      <div class="space-y-3" id="faq-container">
+
+        <div class="faq-item bg-ice rounded-2xl overflow-hidden reveal" onclick="toggleFaq(this)">
+          <button class="w-full flex justify-between items-center p-5 text-left">
+            <span class="font-semibold text-navy">Quanto costa mediamente un impianto di climatizzazione?</span>
+            <span class="faq-icon text-navy text-2xl flex-shrink-0 ml-3">+</span>
+          </button>
+          <div class="faq-content">
+            <div class="px-5 pb-5 text-gray-600 text-sm leading-relaxed">
+              Il costo varia in base alla potenza, al numero di unità e alla complessità dell'installazione. Un monosplit standard (una stanza) si aggira tra i <strong>1.200 e i 2.000€</strong> installazione inclusa. Un sistema multisplit per 2-3 stanze parte da circa <strong>2.500€</strong>. Durante il sopralluogo gratuito elaboriamo un preventivo preciso e senza impegno, così sai esattamente cosa aspettarti.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item bg-ice rounded-2xl overflow-hidden reveal" onclick="toggleFaq(this)">
+          <button class="w-full flex justify-between items-center p-5 text-left">
+            <span class="font-semibold text-navy">Qual è la differenza tra un condizionatore e una pompa di calore?</span>
+            <span class="faq-icon text-navy text-2xl flex-shrink-0 ml-3">+</span>
+          </button>
+          <div class="faq-content">
+            <div class="px-5 pb-5 text-gray-600 text-sm leading-relaxed">
+              In realtà molti moderni condizionatori <em>sono</em> pompe di calore: funzionano sia in estate (raffreddano) che in inverno (riscaldano). La differenza pratica è nell'efficienza: una pompa di calore "dedicata" al riscaldamento, come i modelli aria-acqua collegati al termosifone, raggiunge <strong>efficienze ancora più elevate</strong> e consuma meno del 30% di un tradizionale sistema a gas. Possiamo aiutarti a scegliere la soluzione più adatta alla tua casa.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item bg-ice rounded-2xl overflow-hidden reveal" onclick="toggleFaq(this)">
+          <button class="w-full flex justify-between items-center p-5 text-left">
+            <span class="font-semibold text-navy">Posso avere le detrazioni fiscali per il condizionatore nel 2026?</span>
+            <span class="faq-icon text-navy text-2xl flex-shrink-0 ml-3">+</span>
+          </button>
+          <div class="faq-content">
+            <div class="px-5 pb-5 text-gray-600 text-sm leading-relaxed">
+              Sì, in molti casi è possibile. Se il condizionatore sostituisce un vecchio impianto di riscaldamento e utilizza tecnologia ad alta efficienza (pompa di calore), puoi accedere all'<strong>Ecobonus al 65%</strong> detraibile in 10 anni dalla dichiarazione dei redditi. Noi gestiamo gratuitamente tutta la pratica ENEA e la documentazione necessaria. Contattaci e valutiamo insieme la tua situazione.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item bg-ice rounded-2xl overflow-hidden reveal" onclick="toggleFaq(this)">
+          <button class="w-full flex justify-between items-center p-5 text-left">
+            <span class="font-semibold text-navy">Quanto tempo richiede l'installazione? Devo stare a casa?</span>
+            <span class="faq-icon text-navy text-2xl flex-shrink-0 ml-3">+</span>
+          </button>
+          <div class="faq-content">
+            <div class="px-5 pb-5 text-gray-600 text-sm leading-relaxed">
+              Un'installazione standard monosplit richiede circa <strong>4-6 ore</strong>, in una sola giornata. Un sistema multisplit può richiedere 1-2 giorni. Idealmente è utile che qualcuno sia presente, almeno all'inizio e alla fine per il collaudo. I nostri tecnici lavorano in modo autonomo e discreto, senza bisogno di essere supervisionati continuamente.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item bg-ice rounded-2xl overflow-hidden reveal" onclick="toggleFaq(this)">
+          <button class="w-full flex justify-between items-center p-5 text-left">
+            <span class="font-semibold text-navy">Il climatizzatore è rumoroso? Lo sento di notte?</span>
+            <span class="faq-icon text-navy text-2xl flex-shrink-0 ml-3">+</span>
+          </button>
+          <div class="faq-content">
+            <div class="px-5 pb-5 text-gray-600 text-sm leading-relaxed">
+              I modelli che installiamo hanno unità interne che raggiungono i <strong>19-22 dB</strong> in modalità silenziosa — meno di un sussurro. Praticamente impercettibili. L'unità esterna produce circa 45-50 dB, paragonabili al rumore di una conversazione normale. Con un posizionamento corretto (che studiamo in fase di progetto) il rumore non sarà mai un problema.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item bg-ice rounded-2xl overflow-hidden reveal" onclick="toggleFaq(this)">
+          <button class="w-full flex justify-between items-center p-5 text-left">
+            <span class="font-semibold text-navy">Quanto si risparmia in bolletta con un impianto nuovo?</span>
+            <span class="faq-icon text-navy text-2xl flex-shrink-0 ml-3">+</span>
+          </button>
+          <div class="faq-content">
+            <div class="px-5 pb-5 text-gray-600 text-sm leading-relaxed">
+              Dipende dall'impianto sostituito e dalle tue abitudini. In media, chi passa da un vecchio condizionatore a un inverter di ultima generazione risparmia tra il <strong>30% e il 50%</strong> sui consumi estivi. Chi sostituisce il riscaldamento a gas con una pompa di calore può risparmiare anche di più, soprattutto con le tariffe del gas attuali. Calcoliamo il tuo risparmio stimato durante il sopralluogo gratuito.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item bg-ice rounded-2xl overflow-hidden reveal" onclick="toggleFaq(this)">
+          <button class="w-full flex justify-between items-center p-5 text-left">
+            <span class="font-semibold text-navy">Ho bisogno del permesso del condominio per installare l'unità esterna?</span>
+            <span class="faq-icon text-navy text-2xl flex-shrink-0 ml-3">+</span>
+          </button>
+          <div class="faq-content">
+            <div class="px-5 pb-5 text-gray-600 text-sm leading-relaxed">
+              In molti casi no — se l'unità esterna è sul tuo balcone o davanzale di proprietà esclusiva, generalmente non serve il permesso del condominio. Potrebbe servire una <strong>comunicazione all'amministratore</strong> (non un'autorizzazione) in alcuni casi specifici. Ti guidiamo noi in questo iter, verificando le norme locali e le disposizioni del tuo regolamento condominiale.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item bg-ice rounded-2xl overflow-hidden reveal" onclick="toggleFaq(this)">
+          <button class="w-full flex justify-between items-center p-5 text-left">
+            <span class="font-semibold text-navy">Ogni quanto devo fare la manutenzione? È obbligatoria?</span>
+            <span class="faq-icon text-navy text-2xl flex-shrink-0 ml-3">+</span>
+          </button>
+          <div class="faq-content">
+            <div class="px-5 pb-5 text-gray-600 text-sm leading-relaxed">
+              Sì, la manutenzione è obbligatoria per legge (D.P.R. 74/2013). Deve essere effettuata ogni <strong>2 anni</strong> per impianti fino a 12 kW, ogni anno per impianti più grandi. Oltre all'obbligo legale, la manutenzione regolare mantiene l'efficienza dell'impianto, ne allunga la vita e garantisce l'aria che respiri sia pulita e sana. Offriamo un comodo servizio di promemoria per i nostri clienti.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MAPPA + CONTATTO ===================== -->
+  <section id="contatto" class="bg-navy py-20 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12 reveal">
+        <span class="text-energy text-sm font-bold uppercase tracking-widest">Dove siamo</span>
+        <h2 class="text-3xl md:text-4xl font-black text-white mt-2">Vieni a trovarci o chiamaci</h2>
+        <p class="text-ice/70 mt-3">Siamo a Chiaravalle, al servizio di tutta la provincia di Ancona.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 items-start">
+
+        <!-- Contact Form -->
+        <div class="bg-white rounded-3xl p-8 reveal-left">
+          <h3 class="text-xl font-bold text-navy mb-2">Richiedi il tuo sopralluogo gratuito</h3>
+          <p class="text-gray-500 text-sm mb-6">Compila il form e ti ricontattiamo entro poche ore. Zero impegno, zero vendita aggressiva.</p>
+
+          <div class="space-y-4">
+            <div>
+              <label class="text-sm font-medium text-gray-700 block mb-1">Nome e Cognome *</label>
+              <input type="text" placeholder="Mario Rossi" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-navy transition-colors" />
+            </div>
+            <div>
+              <label class="text-sm font-medium text-gray-700 block mb-1">Telefono *</label>
+              <input type="tel" placeholder="348 0000000" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-navy transition-colors" />
+            </div>
+            <div>
+              <label class="text-sm font-medium text-gray-700 block mb-1">Comune *</label>
+              <input type="text" placeholder="Chiaravalle, Ancona, Jesi..." class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-navy transition-colors" />
+            </div>
+            <div>
+              <label class="text-sm font-medium text-gray-700 block mb-1">Cosa ti serve?</label>
+              <select class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-navy transition-colors bg-white">
+                <option>Nuovo impianto di climatizzazione</option>
+                <option>Pompa di calore / riscaldamento</option>
+                <option>Manutenzione impianto esistente</option>
+                <option>Ricarica gas / guasto</option>
+                <option>Altro / Non so ancora</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-sm font-medium text-gray-700 block mb-1">Note aggiuntive</label>
+              <textarea rows="3" placeholder="Tipo di abitazione, numero di stanze, eventuali esigenze particolari..." class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-navy transition-colors resize-none"></textarea>
+            </div>
+            <button onclick="alert('Grazie! La tua richiesta è stata inviata. Ti ricontatteremo entro poche ore.')" class="btn-cta w-full bg-energy text-white font-bold py-4 rounded-xl text-base">
+              🏠 INVIA RICHIESTA SOPRALLUOGO GRATUITO
+            </button>
+            <p class="text-xs text-gray-400 text-center">Privacy garantita. I tuoi dati non vengono ceduti a terzi.</p>
+          </div>
+        </div>
+
+        <!-- Map + Info -->
+        <div class="space-y-5 reveal-right">
+          <!-- Map -->
+          <div class="bg-ice rounded-3xl overflow-hidden h-64">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11654.456!2d13.3275!3d43.5994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x132d5fa3caff3c69%3A0x3a0c5c7b7234ee5!2sChiaravalle%2C%20AN!5e0!3m2!1sit!2sit!4v1700000000000!5m2!1sit!2sit"
+              width="100%"
+              height="100%"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Mappa Chiaravalle - Clima Impianti di Ugo Durazzi"
+            ></iframe>
+          </div>
+
+          <!-- Contact Cards -->
+          <div class="grid grid-cols-2 gap-4">
+            <a href="tel:+390731000000" class="bg-white/10 border border-white/15 rounded-2xl p-5 hover:bg-white/20 transition-colors">
+              <div class="text-2xl mb-2">📞</div>
+              <p class="text-ice text-xs uppercase tracking-wide mb-1">Telefono</p>
+              <p class="text-white font-bold text-sm">0731 000000</p>
+              <p class="text-ice/60 text-xs">Lun–Ven 8–18</p>
+            </a>
+            <a href="https://wa.me/393480000000" class="bg-white/10 border border-white/15 rounded-2xl p-5 hover:bg-white/20 transition-colors">
+              <div class="text-2xl mb-2">💬</div>
+              <p class="text-ice text-xs uppercase tracking-wide mb-1">WhatsApp</p>
+              <p class="text-white font-bold text-sm">348 0000000</p>
+              <p class="text-ice/60 text-xs">Risposta rapida</p>
+            </a>
+            <a href="mailto:info@climaimpianti.it" class="bg-white/10 border border-white/15 rounded-2xl p-5 hover:bg-white/20 transition-colors">
+              <div class="text-2xl mb-2">✉️</div>
+              <p class="text-ice text-xs uppercase tracking-wide mb-1">Email</p>
+              <p class="text-white font-bold text-sm">info@climaimpianti.it</p>
+              <p class="text-ice/60 text-xs">Risposta in 24h</p>
+            </a>
+            <div class="bg-white/10 border border-white/15 rounded-2xl p-5">
+              <div class="text-2xl mb-2">📍</div>
+              <p class="text-ice text-xs uppercase tracking-wide mb-1">Sede</p>
+              <p class="text-white font-bold text-sm">Chiaravalle (AN)</p>
+              <p class="text-ice/60 text-xs">Provincia di Ancona</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-[#0c1f5e] text-white py-12 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="grid md:grid-cols-3 gap-8 mb-8">
+        <!-- Brand -->
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center text-lg">❄️</div>
+            <div>
+              <p class="font-bold">Clima Impianti</p>
+              <p class="text-xs text-ice/60">di Ugo Durazzi</p>
+            </div>
+          </div>
+          <p class="text-ice/70 text-sm leading-relaxed">Specialisti in climatizzazione, pompe di calore e riscaldamento a Chiaravalle. Al tuo fianco dalla progettazione alla manutenzione.</p>
+          <div class="flex items-center gap-3 mt-4">
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center hover:bg-energy transition-colors text-sm">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Links -->
+        <div>
+          <p class="font-bold text-sm uppercase tracking-widest text-ice/60 mb-4">Navigazione</p>
+          <div class="space-y-2">
+            <a href="#servizi" class="block text-ice/80 text-sm hover:text-white transition-colors">→ Servizi</a>
+            <a href="#metodo" class="block text-ice/80 text-sm hover:text-white transition-colors">→ Il Metodo Durazzi</a>
+            <a href="#faq" class="block text-ice/80 text-sm hover:text-white transition-colors">→ FAQ</a>
+            <a href="#testimonianze" class="block text-ice/80 text-sm hover:text-white transition-colors">→ Testimonianze</a>
+            <a href="#contatto" class="block text-ice/80 text-sm hover:text-white transition-colors">→ Contatti</a>
+          </div>
+        </div>
+
+        <!-- Legal -->
+        <div>
+          <p class="font-bold text-sm uppercase tracking-widest text-ice/60 mb-4">Dati Aziendali</p>
+          <div class="space-y-2 text-ice/70 text-sm">
+            <p><strong class="text-white">Clima Impianti</strong></p>
+            <p>di Ugo Durazzi</p>
+            <p>Via [Indirizzo], Chiaravalle (AN)</p>
+            <p>P.IVA: IT00000000000</p>
+            <p>Tel: 0731 000000</p>
+            <p>Email: info@climaimpianti.it</p>
+            <p class="mt-3 text-xs">Iscrizione CCIAA Ancona · REA AN-000000</p>
+            <p class="text-xs">Certificazione F-Gas · Patentino Frigoristi</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center gap-3">
+        <p class="text-ice/50 text-xs">© 2026 Clima Impianti di Ugo Durazzi · Tutti i diritti riservati</p>
+        <p class="text-ice/50 text-xs">Privacy Policy · Cookie Policy</p>
+        <p class="text-ice/50 text-xs">Sito realizzato con ❤️ · Design Premium</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== SCROLL REVEAL SCRIPT ===================== -->
+  <script>
+    // Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+      observer.observe(el);
+    });
+
+    // FAQ Toggle
+    function toggleFaq(item) {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    // Smooth scroll offset for sticky nav
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const offset = 100;
+          window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
